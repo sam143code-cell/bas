@@ -249,16 +249,16 @@ services:
       - MANAGER__ID=${XTM_COMPOSER_ID}
       - "MANAGER__NAME=XTM Integrations Manager"
       - MANAGER__CREDENTIALS_KEY_FILEPATH=/keys/private_key.pem
-      - OPENAEV__ENABLE=true
+      - BAS__ENABLE=true
       - OPENCTI__ENABLE=false
-      - OPENAEV__URL=http://localhost:8080
-      - OPENAEV__TOKEN=${OPENAEV_ADMIN_TOKEN}
-      - OPENAEV__DAEMON__SELECTOR=docker
+      - BAS__URL=http://localhost:8080
+      - BAS__TOKEN=${OPENAEV_ADMIN_TOKEN}
+      - BAS__DAEMON__SELECTOR=docker
       # Workaround: pending https://github.com/FiligranHQ/xtm-composer/issues/64,
       # use OPENCTI__ keys to customise the docker daemon
       - OPENCTI__DAEMON__DOCKER__NETWORK_MODE=host
       # Provision the equivalent OPENAEV__ key for when this is fixed
-      - OPENAEV__DAEMON__DOCKER__NETWORK_MODE=host
+      - BAS__DAEMON__DOCKER__NETWORK_MODE=host
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - rsakeys:/keys:ro  # RSA key mounted as read-only
