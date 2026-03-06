@@ -1,4 +1,4 @@
-name: "[OpenAEV] Auto Label"
+name: "[BAS] Auto Label"
 on:
   pull_request_target:
     branches: [master, release/current]

@@ -1,0 +1,70 @@
+package io.bas.injects.manual;
+
+import static org.mockito.Mockito.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import io.bas.IntegrationTest;
+import io.bas.database.model.Execution;
+import io.bas.database.model.Inject;
+import io.bas.database.model.InjectExpectation;
+import io.bas.database.model.Injection;
+import io.bas.execution.ExecutableInject;
+import io.bas.executors.InjectorContext;
+import io.bas.injectors.manual.ManualExecutor;
+import io.bas.injectors.manual.model.ManualContent;
+import io.bas.model.expectation.ManualExpectation;
+import io.bas.model.inject.form.Expectation;
+import io.bas.service.InjectExpectationService;
+import io.bas.utilstest.RabbitMQTestListener;
+import java.time.Instant;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestExecutionListeners;
+
+@SpringBootTest
+@TestExecutionListeners(
+    value = {RabbitMQTestListener.class},
+    mergeMode = TestExecutionListeners.MergeMode.MERGE_WITH_DEFAULTS)
+public class ManualExecutorTest extends IntegrationTest {
+
+  @Mock InjectExpectationService injectExpectationService;
+
+  @Mock ObjectMapper mapper;
+  @InjectMocks private InjectorContext injectorContext;
+
+  @Test
+  void process() throws Exception {
+
+    // mock input
+    Expectation expectation = new Expectation();
+    expectation.setExpectationGroup(false);
+    expectation.setName("Expectation 1");
+    expectation.setDescription("Expectation 1");
+    expectation.setType(InjectExpectation.EXPECTATION_TYPE.MANUAL);
+    expectation.setScore(80D);
+    expectation.setExpirationTime(Instant.now().toEpochMilli());
+    ManualContent manualContent = new ManualContent();
+    manualContent.setExpectations(List.of(expectation));
+    Execution execution = mock(Execution.class);
+    ExecutableInject executableInject = mock(ExecutableInject.class);
+    Injection injection = mock(Injection.class);
+    Inject inject = mock(Inject.class);
+    ObjectNode content = mock(ObjectNode.class);
+    when(inject.getContent()).thenReturn(content);
+    when(injection.getInject()).thenReturn(inject);
+    when(executableInject.getInjection()).thenReturn(injection);
+    when(mapper.treeToValue(content, ManualContent.class)).thenReturn(manualContent);
+
+    ManualExecutor executor = new ManualExecutor(injectorContext, injectExpectationService);
+    executor.process(execution, executableInject);
+
+    // verify that the expectations are saved
+    verify(injectExpectationService)
+        .buildAndSaveInjectExpectations(
+            executableInject, List.of(new ManualExpectation(expectation)));
+  }
+}

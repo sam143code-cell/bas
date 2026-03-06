@@ -1,0 +1,79 @@
+package io.bas.scheduler;
+
+import static io.bas.scheduler.jobs.user_event.UserEventRetentionJob.USER_EVENT_RETENTION_JOB;
+import static org.quartz.JobKey.jobKey;
+
+import io.bas.scheduler.jobs.*;
+import io.bas.scheduler.jobs.user_event.UserEventRetentionJob;
+import org.quartz.JobBuilder;
+import org.quartz.JobDetail;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
+
+@Component
+public class PlatformJobDefinitions {
+
+  @Bean
+  public JobDetail getInjectsExecution() {
+    return JobBuilder.newJob(InjectsExecutionJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("InjectsExecutionJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail getComchecksExecution() {
+    return JobBuilder.newJob(ComchecksExecutionJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("ComchecksExecutionJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail getScenarioExecution() {
+    return JobBuilder.newJob(ScenarioExecutionJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("ScenarioExecutionJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail getEngineSyncExecution() {
+    return JobBuilder.newJob(EngineSyncExecutionJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("EngineSyncExecutionJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail managerIntegrationsSync() {
+    return JobBuilder.newJob(ManagerIntegrationsSyncJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("managerIntegrationsSync"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail getSecurityCoverageJobExecution() {
+    return JobBuilder.newJob(SecurityCoverageJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("SecurityCoverageJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail getConnectorPingJob() {
+    return JobBuilder.newJob(OpenCTIConnectorRegisterPingJob.class)
+        .storeDurably()
+        .withIdentity(jobKey("ConnectorPingJob"))
+        .build();
+  }
+
+  @Bean
+  public JobDetail userEventRetentionJobDetail() {
+    return JobBuilder.newJob(UserEventRetentionJob.class)
+        .withIdentity(USER_EVENT_RETENTION_JOB)
+        .storeDurably()
+        .build();
+  }
+}

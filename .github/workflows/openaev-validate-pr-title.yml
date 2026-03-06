@@ -1,4 +1,4 @@
-name: "[OpenAEV] Validate PR title Worker"
+name: "[BAS] Validate PR title Worker"
 on:
   pull_request:
     branches: [master, release/current]

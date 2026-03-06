@@ -1,0 +1,55 @@
+package io.bas.api.payload;
+
+import io.bas.aop.RBAC;
+import io.bas.database.model.Action;
+import io.bas.database.model.Payload;
+import io.bas.database.model.ResourceType;
+import io.bas.jsonapi.JsonApiDocument;
+import io.bas.jsonapi.ResourceObject;
+import io.bas.jsonapi.ZipJsonApi;
+import io.bas.rest.helper.RestBehavior;
+import io.bas.rest.payload.PayloadApi;
+import io.bas.service.ImportService;
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+@Slf4j
+@RestController
+@RequestMapping(PayloadApi.PAYLOAD_URI)
+@RequiredArgsConstructor
+public class PayloadApiImporter extends RestBehavior {
+
+  private final ZipJsonApi<Payload> zipJsonApi;
+  private final ImportService importService;
+
+  @Operation(
+      description =
+          "Imports a payload from a JSON:API document. The name will be suffixed with '(import)' by default.")
+  @PostMapping(
+      value = "/import",
+      consumes = MediaType.MULTIPART_FORM_DATA_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
+  @Transactional
+  @RBAC(actionPerformed = Action.WRITE, resourceType = ResourceType.PAYLOAD)
+  public ResponseEntity<JsonApiDocument<ResourceObject>> importJson(
+      @RequestPart("file") @NotNull MultipartFile file) throws Exception {
+    try {
+      return zipJsonApi.handleImport(file, "payload_name");
+    } catch (Exception ex) {
+      log.warn("Fallback to old import due to {}", ex.getMessage(), ex);
+      // Fall back to the legacy importer
+      importService.handleFileImport(file, null, null);
+      return ResponseEntity.ok().build();
+    }
+  }
+}

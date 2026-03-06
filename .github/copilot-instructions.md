@@ -1,13 +1,13 @@
-# OpenAEV Copilot Instructions
+# BAS Copilot Instructions
 
 ## Repository Overview
 
-**OpenAEV** is an open source platform for planning, scheduling, and conducting cyber adversary simulation campaigns and tests. It helps organizations identify security gaps through simulations, training, and exercises from technical to strategic levels.
+**BAS** is an open source platform for planning, scheduling, and conducting cyber adversary simulation campaigns and tests. It helps organizations identify security gaps through simulations, training, and exercises from technical to strategic levels.
 
 ### Architecture
 - **Backend**: Spring Boot 3.3.7 (Java 21), PostgreSQL, Elasticsearch/OpenSearch, MinIO, RabbitMQ
 - **Frontend**: React 19, TypeScript, Vite, Material-UI, Yarn 4.12.0
-- **Multi-module Maven project** with 3 modules: `openaev-model`, `openaev-framework`, `openaev-api`
+- **Multi-module Maven project** with 3 modules: `bas-model`, `bas-framework`, `bas-api`
 - **Size**: ~1,882 Java files, ~809 TypeScript/React files
 
 ## Critical Build Requirements
@@ -18,7 +18,7 @@
 - Error message: `release version 21 not supported`
 
 ### Node.js Version Requirement
-**Use Node.js >= 22.11.0** as specified in `openaev-front/package.json` engines field.
+**Use Node.js >= 22.11.0** as specified in `bas-front/package.json` engines field.
 
 ## Build & Development Workflow
 
@@ -26,8 +26,8 @@
 
 **ALWAYS follow this sequence:**
 
-1. **Start services**: `cd openaev-dev && docker-compose up -d openaev-dev-pgsql openaev-dev-minio openaev-dev-elasticsearch openaev-dev-rabbitmq`
-2. **Build frontend**: `cd openaev-front && yarn install && yarn build` (~4min)
+1. **Start services**: `cd bas-dev && docker-compose up -d bas-dev-pgsql bas-dev-minio bas-dev-elasticsearch bas-dev-rabbitmq`
+2. **Build frontend**: `cd bas-front && yarn install && yarn build` (~4min)
 3. **Build backend**: `cd .. && mvn clean install -DskipTests -Pdev`
 
 ### Linting & Formatting
@@ -63,15 +63,15 @@ Primary CI runs on every push:
 ### Root Files
 - `pom.xml` - Parent Maven POM (Spring Boot 3.3.7, Java 21)
 - `.drone.yml` - Primary CI/CD pipeline
-- `docker-compose.yml` - Dev services (in `openaev-dev/`)
+- `docker-compose.yml` - Dev services (in `bas-dev/`)
 - `Dockerfile` / `Dockerfile_ga` - Production / GitHub Actions images
 
 ### Backend
 ```
-openaev-model/       # Domain models, entities, DTOs
-openaev-framework/   # Core framework, utilities, base services
-openaev-api/         # REST API, main application
-  src/main/java/io/openaev/
+bas-model/       # Domain models, entities, DTOs
+bas-framework/   # Core framework, utilities, base services
+bas-api/         # REST API, main application
+  src/main/java/io/bas/
     api/             # REST controllers
     injectors/       # Integration modules
     service/         # Business logic
@@ -83,7 +83,7 @@ openaev-api/         # REST API, main application
 
 ### Frontend
 ```
-openaev-front/
+bas-front/
   src/
     actions/         # Redux actions
     admin/           # Admin UI

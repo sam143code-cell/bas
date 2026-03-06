@@ -9,13 +9,13 @@
         <version>3.3.7</version>
     </parent>
 
-    <groupId>io.openaev</groupId>
-    <artifactId>openaev-platform</artifactId>
+    <groupId>io.bas</groupId>
+    <artifactId>bas-platform</artifactId>
     <version>2.2.1</version>
     <packaging>pom</packaging>
 
-    <name>OpenAEV platform</name>
-    <description>OpenAEV platform</description>
+    <name>BAS platform</name>
+    <description>BAS platform</description>
 
     <properties>
         <java.version>21</java.version>
@@ -150,8 +150,8 @@
     </build>
 
     <modules>
-        <module>openaev-model</module>
-        <module>openaev-framework</module>
-        <module>openaev-api</module>
+        <module>bas-model</module>
+        <module>bas-framework</module>
+        <module>bas-api</module>
     </modules>
 </project>

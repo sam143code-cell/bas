@@ -25,12 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: openaev
+        working-directory: bas
     steps:
       - name: checkout repo content
         uses: actions/checkout@v6
         with:
-          repository: OpenAEV-Platform/openaev
+          repository: BAS-Platform/bas
           ref: ${{ inputs.branch_platform }}
       - name: setup python
         uses: actions/setup-python@v6

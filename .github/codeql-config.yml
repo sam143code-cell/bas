@@ -1,8 +1,8 @@
 name: "CodeQL config"
 paths:
-  - openaev-api/src
-  - openaev-front/src
-  - openaev-framework/src
-  - openaev-model/src
+  - bas-api/src
+  - bas-front/src
+  - bas-framework/src
+  - bas-model/src
 paths-ignore:
-  - openaev-front/src/static
+  - bas-front/src/static
