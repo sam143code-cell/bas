@@ -6,14 +6,14 @@ import { hexToRGB } from '../utils/Colors';
 import { fileUri } from '../utils/Environment';
 import { FONT_FAMILY_CODE, type LabelColor, LabelColorDict } from './Theme';
 
-const EE_COLOR = '#00f1bd';
+const EE_COLOR = '#FFE600';
 
-export const THEME_DARK_DEFAULT_BACKGROUND = '#070d19';
-const THEME_DARK_DEFAULT_PRIMARY = '#0fbcff';
-const THEME_DARK_DEFAULT_SECONDARY = '#00f1bd';
-const THEME_DARK_DEFAULT_ACCENT = '#0f1e38';
-const THEME_DARK_DEFAULT_PAPER = '#09101e';
-const THEME_DARK_DEFAULT_NAV = '#070d19';
+export const THEME_DARK_DEFAULT_BACKGROUND = '#000000';
+const THEME_DARK_DEFAULT_PRIMARY = '#FFE600';
+const THEME_DARK_DEFAULT_SECONDARY = '#FFE600';
+const THEME_DARK_DEFAULT_ACCENT = '#1a1a1a';
+const THEME_DARK_DEFAULT_PAPER = '#111111';
+const THEME_DARK_DEFAULT_NAV = '#000000';
 
 const ThemeDark = (
   logo: string | null = null,
@@ -52,7 +52,7 @@ const ThemeDark = (
     warning: { main: '#ffa726' },
     primary: { main: primary || THEME_DARK_DEFAULT_PRIMARY },
     secondary: { main: secondary || THEME_DARK_DEFAULT_SECONDARY },
-    gradient: { main: '#00f1bd' },
+    gradient: { main: '#FFE600' },
     border: {
       primary: hexToRGB(primary || THEME_DARK_DEFAULT_PRIMARY, 0.3),
       secondary: hexToRGB(secondary || THEME_DARK_DEFAULT_SECONDARY, 0.3),
@@ -88,7 +88,7 @@ const ThemeDark = (
       background: hexToRGB(EE_COLOR, 0.2),
       lightBackground: hexToRGB(EE_COLOR, 0.08),
     },
-    xtmhub: { main: '#00f1bd' },
+    xtmhub: { main: '#FFE600' },
     background: {
       default: background || THEME_DARK_DEFAULT_BACKGROUND,
       paper: paper || THEME_DARK_DEFAULT_PAPER,

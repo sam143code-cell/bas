@@ -289,7 +289,7 @@ export const storeHelper = state => ({
     const userLang = rawUserLang !== 'auto' ? rawUserLang : platformLang;
     return userLang;
   },
-  getStatistics: () => state.referential.getIn(['entities', 'statistics', 'openaev']),
+  getStatistics: () => state.referential.getIn(['entities', 'statistics', 'bas']),
   // exercises
   getExercises: () => entities('exercises', state),
   getExercisesMap: () => maps('exercises', state),
@@ -386,7 +386,7 @@ export const storeHelper = state => ({
     return state.referential.getIn(['entities', 'platformParameters', 'parameters']) || Map({});
   },
   getPlatformName: () => {
-    return state.referential.getIn(['entities', 'platformParameters', 'parameters', 'platform_name']) || 'OpenAEV - Open Adversarial Exposure Validation Platform';
+    return state.referential.getIn(['entities', 'platformParameters', 'parameters', 'platform_name']) || 'BAS - Breach &amp; Attack Simulation Platform';
   },
   // kill chain phases
   getKillChainPhase: id => entity(id, 'killchainphases', state),

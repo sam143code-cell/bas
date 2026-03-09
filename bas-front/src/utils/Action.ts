@@ -260,11 +260,11 @@ export const bulkDeleteReferential = (uri: string, type: string, data: unknown) 
     });
 };
 
-const OPENAEV_FRONTEND = '[OPENAEV-FRONTEND]';
+const BAS_FRONTEND = '[BAS-FRONTEND]';
 
 export const sendErrorToBackend = async (error: Error, stack: ErrorInfo) => {
   const errorDetails = {
-    message: OPENAEV_FRONTEND + error.message,
+    message: BAS_FRONTEND + error.message,
     stack: stack.componentStack,
     timestamp: new Date().toISOString(),
     level: 'SEVERE',

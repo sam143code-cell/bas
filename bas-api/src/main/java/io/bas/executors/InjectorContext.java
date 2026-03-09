@@ -10,17 +10,17 @@ import org.springframework.stereotype.Component;
 @Component
 @Getter
 public class InjectorContext {
-  private final BASConfig openAEVConfig;
+  private final BASConfig basConfig;
   private final ObjectMapper mapper;
   private final FileService fileService;
   private final DocumentRepository documentRepository;
 
   public InjectorContext(
-      BASConfig openAEVConfig,
+      BASConfig basConfig,
       ObjectMapper mapper,
       FileService fileService,
       DocumentRepository documentRepository) {
-    this.openAEVConfig = openAEVConfig;
+    this.basConfig = basConfig;
     this.mapper = mapper;
     this.fileService = fileService;
     this.documentRepository = documentRepository;

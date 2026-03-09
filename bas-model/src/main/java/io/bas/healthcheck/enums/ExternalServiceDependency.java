@@ -77,11 +77,17 @@ public enum ExternalServiceDependency {
     }
 
     // Special cases
-    if ("bas_email".equalsIgnoreCase(injectorType)) {
+    if ("bas_email".equalsIgnoreCase(injectorType) || "openaev_email".equalsIgnoreCase(injectorType)) {
       return new ExternalServiceDependency[] {SMTP, IMAP};
     }
-    if ("bas_implant".equalsIgnoreCase(injectorType)) {
+    if ("bas_implant".equalsIgnoreCase(injectorType) || "openaev_implant".equalsIgnoreCase(injectorType)) {
       return new ExternalServiceDependency[] {};
+    }
+    if ("openaev_nuclei".equalsIgnoreCase(injectorType)) {
+      return new ExternalServiceDependency[] {NUCLEI};
+    }
+    if ("openaev_nmap".equalsIgnoreCase(injectorType)) {
+      return new ExternalServiceDependency[] {NMAP};
     }
 
     // Default: find matching enum

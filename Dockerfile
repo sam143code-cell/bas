@@ -14,7 +14,7 @@ COPY bas-framework ./bas-framework
 COPY bas-api ./bas-api
 COPY pom.xml ./pom.xml
 COPY --from=front-builder /opt/bas-build/bas-front/builder/prod/build ./bas-front/builder/prod/build
-RUN mvn install -DskipTests -Pdev
+RUN mvn install -DskipTests -Dmaven.test.skip=true -Pdev
 
 FROM eclipse-temurin:21.0.10_7-jre AS app
 RUN DEBIAN_FRONTEND=noninteractive apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qq -y tini && rm -rf /var/lib/apt/lists/*

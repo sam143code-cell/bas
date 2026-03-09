@@ -80,12 +80,7 @@ const LeftMenu: FunctionComponent<{
             })
           );
         })}
-        {!isWhitemarkEnable && (
-          <MenuItemLogo
-            navOpen={state.navOpen}
-            onClick={() => window.open('https://filigran.io/', '_blank')}
-          />
-        )}
+
         <MenuItemToggle
           navOpen={state.navOpen}
           onClick={helpers.handleToggleDrawer}

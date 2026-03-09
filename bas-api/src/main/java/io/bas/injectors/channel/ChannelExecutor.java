@@ -55,7 +55,7 @@ public class ChannelExecutor extends Injector {
     String channelId = article.getChannel().getId();
     String exerciseId = article.getExercise().getId();
     String queryOptions = "article=" + article.getId() + "&user=" + userId;
-    return this.context.getBASConfig().getBaseUrl()
+    return this.context.getBasConfig().getBaseUrl()
         + "/channels/"
         + exerciseId
         + "/"

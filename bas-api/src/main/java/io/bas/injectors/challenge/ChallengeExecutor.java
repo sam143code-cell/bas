@@ -51,7 +51,7 @@ public class ChallengeExecutor extends Injector {
     String userId = executionContext.getUser().getId();
     String challengeId = challenge.getId();
     String exerciseId = exercise.getId();
-    return this.context.getBASConfig().getBaseUrl()
+    return this.context.getBasConfig().getBaseUrl()
         + "/challenges/"
         + exerciseId
         + "?user="

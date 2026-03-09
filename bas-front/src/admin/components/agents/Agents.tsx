@@ -18,11 +18,11 @@ import ExecutorSelector from './ExecutorSelector';
 import InstructionSelector from './InstructionSelector';
 import PlatformSelector from './PlatformSelector';
 
-const OPENAEV_CALDERA = 'bas_caldera_executor';
-const OPENAEV_AGENT = 'bas_agent';
-const OPENAEV_CROWDSTRIKE = 'bas_crowdstrike_executor';
-const OPENAEV_TANIUM = 'bas_tanium';
-const OPENAEV_SENTINELONE = 'bas_sentinelone_executor';
+const BAS_CALDERA = 'bas_caldera_executor';
+const BAS_AGENT = 'bas_agent';
+const BAS_CROWDSTRIKE = 'bas_crowdstrike_executor';
+const BAS_TANIUM = 'bas_tanium';
+const BAS_SENTINELONE = 'bas_sentinelone_executor';
 
 const Executors = () => {
   // Standard hooks
@@ -54,9 +54,9 @@ const Executors = () => {
   };
 
   const sortedExecutors = executors.sort((a: ExecutorOutput, b: ExecutorOutput) => order[a.executor_type as keyof typeof order] - order[b.executor_type as keyof typeof order]);
-  const needInformationStepper = (selectedExecutor?.executor_type === OPENAEV_AGENT || selectedExecutor?.executor_type === OPENAEV_CALDERA);
+  const needInformationStepper = (selectedExecutor?.executor_type === BAS_AGENT || selectedExecutor?.executor_type === BAS_CALDERA);
   const showEEChip = (executor: ExecutorOutput) => !settings.platform_license?.license_is_validated
-    && (executor.executor_type === OPENAEV_TANIUM || executor.executor_type === OPENAEV_CROWDSTRIKE || executor.executor_type === OPENAEV_SENTINELONE);
+    && (executor.executor_type === BAS_TANIUM || executor.executor_type === BAS_CROWDSTRIKE || executor.executor_type === BAS_SENTINELONE);
 
   // -- Manage Dialogs
   const steps = [t('Choose your platform'), t('Installation Instructions')];

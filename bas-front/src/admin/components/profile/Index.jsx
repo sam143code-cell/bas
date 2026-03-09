@@ -97,7 +97,7 @@ const Index = () => {
         </Typography>
         <Typography variant="body1">
           {t(
-            'The OpenAEV API relies on the REST standard. The token must be passed into the HTTP header',
+            'The BAS API relies on the REST standard. The token must be passed into the HTTP header',
           )}
           {' '}
           <strong>{t('Authorization')}</strong>

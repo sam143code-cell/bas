@@ -1,7 +1,5 @@
-import './Theme'; // Import for Theme augmentation
-
+import './Theme';
 import { type Theme, useTheme } from '@mui/material/styles';
-import { FiligranLoader } from 'filigran-icon';
 import { type CSSProperties, type FunctionComponent } from 'react';
 import { makeStyles } from 'tss-react/mui';
 
@@ -39,7 +37,6 @@ const useStyles = makeStyles()(() => ({
 
 type LoaderVariant = 'inElement' | 'default';
 type LoaderSize = 'xs' | 'sm' | 'md' | 'lg';
-
 interface LoaderProps {
   variant?: LoaderVariant;
   withRightPadding?: boolean;
@@ -55,32 +52,26 @@ const Loader: FunctionComponent<LoaderProps> = ({
   const theme = useTheme<Theme>();
 
   const getContainer = (): string => {
-    if (size === 'xs') {
-      return classes.containerSizeXS;
-    }
-    if (variant === 'inElement') {
-      return classes.containerInElement;
-    }
+    if (size === 'xs') return classes.containerSizeXS;
+    if (variant === 'inElement') return classes.containerInElement;
     return classes.container;
   };
 
   const getSize = (): number => {
-    if (size === 'xs') {
-      return 16;
-    }
-    if (variant === 'inElement') {
-      return 40;
-    }
+    if (size === 'xs') return 16;
+    if (variant === 'inElement') return 40;
     return 80;
   };
 
   const containerStyle: CSSProperties = variant === 'inElement'
     ? { paddingRight: withRightPadding ? 200 : 0 }
     : {};
-
   const loaderStyle: CSSProperties = variant !== 'inElement'
     ? { paddingRight: withRightPadding ? 100 : 0 }
     : {};
+
+  const spinnerSize = getSize();
+  const color = theme?.palette?.primary?.main || '#FFE600';
 
   return (
     <div className={getContainer()} style={containerStyle}>
@@ -88,7 +79,16 @@ const Loader: FunctionComponent<LoaderProps> = ({
         className={variant === 'inElement' ? classes.loaderInElement : classes.loader}
         style={loaderStyle}
       >
-        <FiligranLoader height={getSize()} color={theme?.palette?.common?.grey} />
+        <div style={{
+          display: 'inline-block',
+          width: spinnerSize,
+          height: spinnerSize,
+          border: `${Math.max(2, spinnerSize / 10)}px solid rgba(255,230,0,0.2)`,
+          borderTop: `${Math.max(2, spinnerSize / 10)}px solid ${color}`,
+          borderRadius: '50%',
+          animation: 'bas-spin 0.8s linear infinite',
+        }} />
+        <style>{`@keyframes bas-spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     </div>
   );

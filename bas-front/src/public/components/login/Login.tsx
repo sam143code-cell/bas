@@ -33,8 +33,9 @@ const useStyles = makeStyles()(() => ({
     maxWidth: 500,
   },
   logo: {
-    width: 400,
-    margin: 0,
+    width: 300,
+    margin: '0 auto',
+    display: 'block',
   },
   byFiligranLogo: {
     width: 100,
@@ -135,16 +136,7 @@ const Login = () => {
         className={classes.logo}
         style={{ marginBottom: isWhitemarkEnable ? 20 : 0 }}
       />
-      {!isWhitemarkEnable && (
-        <div style={{ marginBottom: 20 }}>
-          <img
-            src={fileUri(theme.palette.mode === 'dark'
-              ? byFiligranDark
-              : byFiligranLight)}
-            className={classes.byFiligranLogo}
-          />
-        </div>
-      )}
+      {/* By Filigran badge removed */}
       {isLoginMessage && (
         <Paper classes={{ root: classes.paper }} variant="outlined">
           <Markdown>{loginMessage}</Markdown>

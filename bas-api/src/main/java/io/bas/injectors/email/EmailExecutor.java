@@ -106,11 +106,11 @@ public class EmailExecutor extends Injector {
     }
     Exercise exercise = injection.getInjection().getExercise();
     String from =
-        exercise != null ? exercise.getFrom() : this.context.getBASConfig().getDefaultMailer();
+        exercise != null ? exercise.getFrom() : this.context.getBasConfig().getDefaultMailer();
     List<String> replyTos =
         exercise != null
             ? exercise.getReplyTos()
-            : new ArrayList<>(List.of(this.context.getBASConfig().getDefaultReplyTo()));
+            : new ArrayList<>(List.of(this.context.getBasConfig().getDefaultReplyTo()));
     //noinspection SwitchStatementWithTooFewBranches
     switch (inject
         .getInjectorContract()

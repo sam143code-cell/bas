@@ -17,8 +17,8 @@ const WINDOWS = 'Windows';
 const MACOS = 'MacOS';
 const LINUX = 'Linux';
 const x86_64 = 'x86_64';
-const OPENAEV_CALDERA = 'bas_caldera_executor';
-const OPENAEV_AGENT = 'bas_agent';
+const BAS_CALDERA = 'bas_caldera_executor';
+const BAS_AGENT = 'bas_agent';
 
 interface InstructionSelectorProps {
   userToken: Token;
@@ -234,7 +234,7 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
     );
   };
   const buildStepTwoExclusions = () => {
-    const exclusions = selectedExecutor?.executor_type === OPENAEV_CALDERA ? buildCalderaInstallerScript().exclusions : buildBASInstallerScript().exclusions;
+    const exclusions = selectedExecutor?.executor_type === BAS_CALDERA ? buildCalderaInstallerScript().exclusions : buildBASInstallerScript().exclusions;
     return (
       <>
         <Typography variant="h2" style={{ marginTop: theme.spacing(2) }}>{t('Step 2 - Add antivirus exclusions')}</Typography>
@@ -247,12 +247,12 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
   };
   const buildInstallationScriptsAndActionButtons = () => {
     const fileExtension = platform === WINDOWS ? 'ps1' : 'sh';
-    const code = selectedExecutor?.executor_type === OPENAEV_CALDERA ? buildCalderaInstallerScript().code : buildBASInstallerScript().code;
-    const displayedCode = selectedExecutor?.executor_type === OPENAEV_CALDERA ? buildCalderaInstallerScript().displayedCode : buildBASInstallerScript().displayedCode;
+    const code = selectedExecutor?.executor_type === BAS_CALDERA ? buildCalderaInstallerScript().code : buildBASInstallerScript().code;
+    const displayedCode = selectedExecutor?.executor_type === BAS_CALDERA ? buildCalderaInstallerScript().displayedCode : buildBASInstallerScript().displayedCode;
 
     const buildInstallationMessage = () => {
       let message = '';
-      if (selectedExecutor?.executor_type === OPENAEV_AGENT) {
+      if (selectedExecutor?.executor_type === BAS_AGENT) {
         if (currentTab === 'Standard Installation' && platform === WINDOWS) {
           message = t('Run the following PowerShell snippet in a standard prompt or download the .ps1 script.');
         } else if (currentTab === 'Standard Installation' && platform !== WINDOWS) {
@@ -266,9 +266,9 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
         } else if (currentTab !== 'Standard Installation' && platform !== WINDOWS && selectedOption !== USER) {
           message = `${t('To install, copy and paste the following bash snippet into a terminal with root privileges, or download the .sh script and run it as root.')} ${t(`Installing it as a system grants system-wide privileges.`)}`;
         }
-      } else if (selectedExecutor?.executor_type !== OPENAEV_AGENT && platform === WINDOWS) {
+      } else if (selectedExecutor?.executor_type !== BAS_AGENT && platform === WINDOWS) {
         message = t('You can whether directly copy and paste the following Powershell snippet in an elevated prompt or download the .ps1 script (and execute it as an administrator).');
-      } else if (selectedExecutor?.executor_type !== OPENAEV_AGENT && platform !== WINDOWS) {
+      } else if (selectedExecutor?.executor_type !== BAS_AGENT && platform !== WINDOWS) {
         message = t('You can whether directly copy and paste the following bash snippet in a root console or download the .sh script (and execute it as root).');
       }
       return (
@@ -279,7 +279,7 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
     return (
       <>
         {buildInstallationMessage()}
-        {selectedExecutor?.executor_type === OPENAEV_CALDERA && platform !== WINDOWS && (
+        {selectedExecutor?.executor_type === BAS_CALDERA && platform !== WINDOWS && (
           <Alert variant="outlined" severity="warning">
             {t('For the moment, the following snippet or script will not add the agent at boot. Please be sure to add it in rc.local or other files to make it persistent. We will release proper packages in the near future.')}
           </Alert>
@@ -396,7 +396,7 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
       {selectedExecutor && (
         <div style={{ padding: theme.spacing(0, 2, 1) }}>
           {/* Caldera */}
-          {selectedExecutor.executor_type === OPENAEV_CALDERA && (
+          {selectedExecutor.executor_type === BAS_CALDERA && (
             <div>
               {buildArchitectureFormControl()}
               {stepOneInstallationTitle()}
@@ -409,7 +409,7 @@ nohup ${agentFolder ?? '/opt/bas-caldera-agent'}/bas-caldera-agent -server $serv
           )}
 
           {/* BAS */}
-          {selectedExecutor && selectedExecutor.executor_type === OPENAEV_AGENT && (
+          {selectedExecutor && selectedExecutor.executor_type === BAS_AGENT && (
             <div>
               <Tabs
                 entries={tabEntries}

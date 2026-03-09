@@ -257,7 +257,6 @@ const TopBar: FunctionComponent = () => {
                 textAlign: 'center',
               }}
               >
-                <div className={classes.subtitle}>{t('Filigran eXtended Threat Management')}</div>
                 <Grid container spacing={3}>
                   <Grid size={12}>
                     <Tooltip title="XTM Hub">

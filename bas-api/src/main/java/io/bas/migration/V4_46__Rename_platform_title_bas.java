@@ -16,7 +16,7 @@ public class V4_46__Rename_platform_title_bas extends BaseJavaMigration {
         {"BAS", "BAS"},
         {"bas", "bas"},
         {"Openbas", "Bas"},
-        {"Breach & Attack Simulation", "Adversarial Exposure Validation"}
+        {"Breach & Attack Simulation", "Breach & Attack Simulation"}
       };
 
       // Build nested REGEXP_REPLACE calls

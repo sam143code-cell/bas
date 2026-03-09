@@ -119,7 +119,7 @@ const LicenseBanner = (settings: { settings: PlatformSettings }) => {
   const isTrialLicense = eeSettings?.license_type === LICENSE_OPTION_TRIAL;
   if (!isTrialLicense) return null;
 
-  const freeTrialsEnabled = settings.settings?.enabled_dev_features?.includes('OPENAEV_TRIALS_XTMHUB') ?? false;
+  const freeTrialsEnabled = settings.settings?.enabled_dev_features?.includes('BAS_TRIALS_XTMHUB') ?? false;
   const bannerInfo = computeBannerInfo(t, eeSettings, freeTrialsEnabled, () => {
     setShowFormDialog(true);
   });

@@ -47,7 +47,7 @@ public class HomeApi {
             : this.contextPath;
     String newIndex =
         index
-            .replaceAll("%APP_TITLE%", "BAS - Open Adversarial Exposure Validation Platform")
+            .replaceAll("%APP_TITLE%", "BAS - Breach & Attack Simulation")
             .replaceAll(
                 "%APP_DESCRIPTION%",
                 "BAS is an open source platform allowing organizations to plan, schedule and conduct adversary simulation campaigns and cyber crisis exercises.")
