@@ -1,0 +1,132 @@
+services:
+
+  bas-pgsql:
+    container_name: bas-pgsql
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bas}
+      POSTGRES_DB: bas
+    volumes:
+      - /var/lib/bas/postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bas} -d bas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bas-minio:
+    container_name: bas-minio
+    image: minio/minio:RELEASE.2025-06-13T11-33-47Z
+    ports:
+      - "10000:9000"
+      - "10001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-minioadmin}
+    command: server /data --console-address ":9001"
+    volumes:
+      - /var/lib/bas/minio:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  bas-rabbitmq:
+    container_name: bas-rabbitmq
+    image: rabbitmq:4.1-management
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  bas-elasticsearch:
+    container_name: bas-elasticsearch
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.3
+    volumes:
+      - /var/lib/bas/elasticsearch:/usr/share/elasticsearch/data
+    environment:
+      - discovery.type=single-node
+      - xpack.ml.enabled=false
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms2g -Xmx2g"
+    restart: unless-stopped
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\"\\|\"status\":\"yellow\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  bas-app:
+    container_name: bas-app
+    image: bas/platform:2.2.1
+    build:
+      context: ./source/openbas
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - spring.datasource.url=jdbc:postgresql://bas-pgsql:5432/bas
+      - spring.datasource.username=${POSTGRES_USER:-bas}
+      - spring.datasource.password=${POSTGRES_PASSWORD:-bas}
+      - minio.endpoint=bas-minio
+      - minio.port=9000
+      - minio.bucket=bas
+      - minio.access-key=${MINIO_USER:-minioadmin}
+      - minio.access-secret=${MINIO_PASSWORD:-minioadmin}
+      - bas.rabbitmq.hostname=bas-rabbitmq
+      - bas.rabbitmq.port=5672
+      - bas.rabbitmq.prefix=bas
+      - bas.rabbitmq.user=guest
+      - bas.rabbitmq.pass=guest
+      - bas.rabbitmq.vhost=/
+      - bas.rabbitmq.ssl=false
+      - bas.rabbitmq.management-port=15672
+      - bas.rabbitmq.queue-type=classic
+      - bas.rabbitmq.management-insecure=true
+      - engine.engine-selector=elk
+      - engine.url=http://bas-elasticsearch:9200
+      - engine.index-prefix=bas
+      - bas.base-url=http://localhost:8080
+      - bas.admin.email=${BAS_ADMIN_EMAIL:-admin@bas.io}
+      - bas.admin.password=${BAS_ADMIN_PASSWORD:-BasAdmin2024!}
+      - bas.admin.token=${BAS_ADMIN_TOKEN:-a1b2c3d4-e5f6-7890-abcd-ef1234567890}
+      - bas.auth-local-enable=true
+      - bas.admin.email=${BAS_ADMIN_EMAIL:-admin@bas.io}
+      - bas.admin.password=${BAS_ADMIN_PASSWORD:-BasAdmin2024!}
+      - bas.admin.token=${BAS_ADMIN_TOKEN:-a1b2c3d4-e5f6-7890-abcd-ef1234567890}
+      - bas.admin.encryption_key=BASEncryptKey2024ChangeMe!
+      - bas.admin.encryption_salt=BASEncSalt
+    depends_on:
+      bas-pgsql:
+        condition: service_healthy
+      bas-minio:
+        condition: service_healthy
+      bas-rabbitmq:
+        condition: service_healthy
+      bas-elasticsearch:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+# This line intentionally left blank
